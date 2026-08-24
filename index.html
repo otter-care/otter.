@@ -1,19 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <script>
-    var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    if (/android/i.test(userAgent)) {
-      window.location.href = "https://play.google.com/store/apps/details?id=com.otter.laundryuserapp&pcampaignid=web_share";
-    } else if (/iPhone|iPad|iPod/i.test(userAgent)) {
-      window.location.href = "https://apps.apple.com/in/app/otter-care-for-clothes/id6756612658";
-    } else {
-      window.location.href = "https://www.justotternow.com/";
-    }
+  <title>Otter — Redirecting</title>
+
+  <meta
+    name="description"
+    content="Download the Otter app or visit the Otter website."
+  >
+
+  <script>
+    (() => {
+      const userAgent = navigator.userAgent || "";
+      const platform = navigator.platform || "";
+
+      const ANDROID_URL =
+        "https://play.google.com/store/apps/details?id=com.otter.laundryuserapp";
+
+      const IOS_URL =
+        "https://apps.apple.com/in/app/otter-care-for-clothes/id6756612658";
+
+      const WEBSITE_URL =
+        "https://www.justotternow.com/";
+
+      const isAndroid = /android/i.test(userAgent);
+
+      // iPads running newer iOS versions can identify themselves as Macs.
+      const isIOS =
+        /iPad|iPhone|iPod/i.test(userAgent) ||
+        (platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      const redirectUrl = isAndroid
+        ? ANDROID_URL
+        : isIOS
+          ? IOS_URL
+          : WEBSITE_URL;
+
+      // Replace instead of assigning so the redirect page
+      // doesn't get added to browser history.
+      window.location.replace(redirectUrl);
+    })();
   </script>
 </head>
+
 <body>
-  Redirecting...
+  <main>
+    <h1>Redirecting…</h1>
+
+    <p>
+      If you aren't redirected automatically,
+      <a href="https://www.justotternow.com/">
+        continue to Otter
+      </a>.
+    </p>
+  </main>
+
+  <noscript>
+    <p>
+      JavaScript is disabled.
+      <a href="https://www.justotternow.com/">
+        Continue to Otter
+      </a>.
+    </p>
+  </noscript>
 </body>
 </html>
